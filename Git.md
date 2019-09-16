@@ -1,4 +1,10 @@
-# Tips & Tricks
+# How we use Git
+
+## Gitflow
+We use the [Gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) pattern to have clean branches. In short, this means the following:
+1. Development exclusively happens in feature branches that bear the title of the feature e.g. `cleanupCSS`.
+2. Feature branches only get merged back to `develop` upon completion of the feature implementation.
+3. When a release is ready, it gets merged from the `develop` into the `master` branch.
 
 ## Test merge before merging to master
 
@@ -28,3 +34,6 @@ git branch -D featureXYZ masterCopy
 git push
 ```
 6. If the feature branch was pushed to GitHub then it should also be deleted via the UI (the `masterCopy` branch is just for super temporary testing and should not get pushed to GitHub).
+
+## Netlify
+We use [Netlify](https://hoprnet.netlify.com/) (a higher performance GitHub pages alternative) to build a website. It also automatically builds a preview build for pull requests. This is helpful to review the result of some work before accidentally merge buggy changes.
